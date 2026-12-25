@@ -71,12 +71,14 @@ hallucinated action rejected by schema validation.
 | HITL gate + bounded autonomy | 🔴 Not started | D6, D7 |
 | Negative cases | 🔴 Not started | D10 — first-class |
 | Observability, evaluation, cost | 🔴 Not started | One trace across both runtimes |
+| Azure OpenAI / Foundry access, budget alert | 🟢 Done by hand (24 Dec 2026) | Chat and embedding deployments verified in the playground. The `openai` and `governance` Terraform paths are still to be reconciled with what exists (P0-5, P0-7) |
 | Documentation + articles | 🟡 Started | README, `infrastructure/README.md`, `deploy/README.md` and `CLAUDE.md` written. Guides, ADRs and diagrams are Phase 5 |
 
 ## Constraints
 
 - **Azure OpenAI on a personal account, no company sponsorship** — cost discipline is real.
-  Use **gpt-4o-mini** for development. **Stop AKS and PostgreSQL between sessions**; a
+  Development uses the **`gpt-5.4-mini`** chat deployment already created (it replaced the
+  earlier plan of gpt-4o-mini). **Stop AKS and PostgreSQL between sessions**; a
   stopped **PostgreSQL Flexible Server auto-starts after 7 days**, so set a reminder if it
   stays down.
 - Roughly **2–3 hours on weekdays**, more at weekends, alongside a full-time project.
@@ -102,3 +104,8 @@ lifecycle pipelines, the MCP server, and everything Python.
   force the build to match a stale plan; log what moved in BACKLOG's *Changed plan* section.
 - Decisions in **[DECISIONS.md](DECISIONS.md)** are locked — don't re-litigate them mid-build;
   supersede with a dated entry if one genuinely has to change.
+
+## Where the sprint plan is
+
+The dated plan to 29 Jan 2027, the tier definitions, the cut order and the open questions are in
+[BACKLOG.md](BACKLOG.md) (*Sprint plan* and *Open questions*). Read the open questions first.
